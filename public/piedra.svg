@@ -1,0 +1,7 @@
+<!-- El viewBox mantiene las proporciones al reducir el icono. Las coordenadas van de 0 a 32. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Miniatura de Rockie para la pestaña del navegador. -->
+  <!-- El primer camino cierra la silueta. El segundo dibuja los ojos y la sonrisa sin relleno. -->
+  <path fill="#aaa99b" stroke="#292821" stroke-width="2" d="M2 23L7 10L20 6L29 16L30 25L8 27Z"/>
+  <path stroke="#292821" stroke-width="2" fill="none" d="M11 15v4M21 15v4M14 20q2 3 4 0"/>
+</svg>

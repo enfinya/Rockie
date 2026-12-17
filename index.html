@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- El idioma ayuda a los lectores de pantalla a pronunciar el texto en español. -->
+<html lang="es">
+<head>
+  <!-- UTF-8 permite mostrar acentos, signos de apertura y símbolos. -->
+  <meta charset="utf-8">
+  <!-- Usamos el ancho del dispositivo. cover permite aprovechar los bordes -->
+  <!-- y el CSS reserva el espacio necesario alrededor de las zonas del sistema. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rockie</title>
+  <!-- Vite copia los archivos de public a la raíz de la aplicación compilada. -->
+  <link rel="icon" href="/piedra.svg">
+  <!-- La hoja de estilos define tamaños y colores. Las reglas de juego están en JavaScript. -->
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <!-- La edad cuenta los días que llevamos cuidando a Rockie. -->
+    <header>
+      <h1>Rockie</h1>
+      <!-- mostrar() completa este texto tras recuperar la fecha de nacimiento. -->
+      <strong id="dia"></strong>
+      <!-- El botón solo tiene un dibujo. aria-label aporta su nombre accesible. -->
+      <button id="ajustes" aria-label="Ajustes">
+        <!-- viewBox fija las coordenadas internas de las líneas y los dos mandos. -->
+        <svg viewBox="0 0 24 24"><path d="M3 7H8M12 7H21M3 17H13M17 17H21"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+      </button>
+    </header>
+
+    <!-- El bocadillo queda fuera del dibujo para que sea accesible. -->
+    <section>
+      <!-- status permite anunciar cambios de frase sin mover el foco del botón. -->
+      <p id="frase" role="status"></p>
+      <!-- setup de sketch.js inserta aquí un único canvas al arrancar. -->
+      <div id="escena"></div>
+    </section>
+    <!-- Reservamos alert para comunicar fallos de lectura, escritura o sensores. -->
+    <p id="aviso" role="alert"></p>
+
+    <!-- Las barras muestran los valores reales de la partida. -->
+    <div id="barras">
+      <!-- El orden es el mismo que en el array valores de mostrar(). Cada progress -->
+      <!-- recibe un número sobre 100 y output muestra el porcentaje con el signo %. -->
+      <label>Hambre <progress max="100"></progress><output></output></label>
+      <label>Felicidad <progress max="100"></progress><output></output></label>
+      <label>Energía <progress max="100"></progress><output></output></label>
+    </div>
+
+    <!-- Iconos dibujados con líneas simples, sin fuentes externas. -->
+    <footer>
+      <!-- Cada id coincide con una acción de main.js. El dibujo de la manzana usa -->
+      <!-- M para mover el lápiz, C y Q para curvas, L para rectas y Z para cerrar. -->
+      <button id="comer">
+        <svg viewBox="0 0 32 32"><path d="M16 10C4 3 1 17 10 27Q12 29 16 27Q21 30 24 25C32 12 24 5 16 10ZM16 10L14 4M17 7Q18 1 25 3Q23 8 17 7M10 14L9 17"/></svg>
+        Comer
+      </button>
+      <!-- La caricia del corazón y el toque sobre el dibujo usan este mismo botón. -->
+      <button id="mimo">
+        <svg viewBox="0 0 32 32"><path d="M16 27C-9 10 10 -1 16 10C23 -2 41 11 16 27Z"/></svg>
+        Acariciar
+      </button>
+      <!-- La luna se conserva al despertar. Solo cambia el contenido del span. -->
+      <button id="dormir">
+        <svg viewBox="0 0 32 32"><path d="M15 4A12 12 0 1 0 28 19Q12 23 15 4ZM23 4V12M19 8H27"/></svg>
+        <span>Dormir</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- El diálogo nativo de HTML también admite cierre con Escape. -->
+  <dialog>
+    <!-- Con method dialog el envío cierra la ventana sin navegar ni enviar datos a un servidor. -->
+    <form method="dialog">
+      <h2>Ajustes</h2>
+      <!-- Cada casilla usa el mismo nombre que su propiedad en la partida. -->
+      <!-- main.js lee checked y guarda el cambio al marcar o desmarcar. -->
+      <label><input id="vibrar" type="checkbox"> Vibración</label>
+      <label><input id="sensor" type="checkbox"> Detectar sacudidas</label>
+      <p>Toca a Rockie para darle cariño. Si agitas el móvil, se enfadará.</p>
+      <button>Cerrar</button>
+    </form>
+  </dialog>
+  <!-- Vite comienza en main.js y sigue sus importaciones. El módulo se ejecuta -->
+  <!-- después de analizar el documento, cuando los controles ya existen. -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

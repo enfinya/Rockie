@@ -1,0 +1,153 @@
+/* Cuaderno de puntos con tinta oscura y colores planos. */
+/* Incluimos borde y relleno en el ancho declarado para evitar desbordamientos. */
+* { box-sizing: border-box }
+body {
+  /* Quitamos el margen que añade el navegador. main controla el espacio exterior. */
+  margin: 0;
+  color: #2b2921;
+  /* El SVG transparente se repite sobre el color crema. La ruta parte de public. */
+  background: #faf4df url(/papel.svg);
+  /* Si Trebuchet MS no está instalada, se usa la fuente sin remates del sistema. */
+  font: bold 17px 'Trebuchet MS', sans-serif;
+}
+main {
+  /* En el teléfono usamos el ancho disponible. En pantallas grandes limitamos */
+  /* la columna a 480 px y la centramos con márgenes automáticos. */
+  width: min(100%, 480px);
+  margin: auto;
+  /* Sumamos el espacio reservado por el dispositivo para la cámara y la barra de gestos. */
+  padding: calc(20px + env(safe-area-inset-top)) 6% calc(24px + env(safe-area-inset-bottom));
+  /* Este relleno lateral sustituye al 6 % anterior y nunca supera 29 px. */
+  padding-inline: min(6vw, 29px);
+  /* dvh sigue la altura visible. Al ser un mínimo permite desplazarse si falta sitio. */
+  min-height: min(100dvh, 930px);
+  /* Flex en columna apila cabecera, escena, indicadores y botones. */
+  display: flex;
+  flex-direction: column;
+  /* clamp deja crecer la separación con la altura entre 14 y 30 px. */
+  gap: clamp(14px, 3vh, 30px);
+}
+/* Estos grupos alinean sus elementos en horizontal y los centran en vertical. */
+header, footer, label { display: flex; align-items: center; gap: 12px }
+h1 {
+  /* El margen derecho automático empuja el día y los ajustes al extremo opuesto. */
+  margin: 0 auto 0 0;
+  font: italic 900 46px Georgia, serif;
+  /* Juntamos las letras e inclinamos el título como una firma sobre el papel. */
+  letter-spacing: -3px;
+  transform: rotate(-4deg);
+  /* El borde inferior hace de subrayado. line-height lo acerca a las letras. */
+  border-bottom: 5px solid #efae44;
+  line-height: .94;
+}
+strong { font-size: 15px }
+/* El bocadillo, la ventana y los botones comparten contorno y sombra. */
+button, dialog, #frase {
+  border: 2.5px solid;
+  /* Cuatro radios distintos, empezando arriba a la izquierda, dan un acabado irregular. */
+  border-radius: 14px 11px 15px 10px;
+  color: inherit;
+  background: #fffcf0;
+  /* Desplazamos la sombra 2 px a la derecha y 3 hacia abajo, sin desenfoque. */
+  box-shadow: 2px 3px #2b2921;
+}
+button {
+  /* Los botones heredan el tipo de letra para evitar diferencias entre navegadores. */
+  font: inherit;
+  padding: 9px;
+  cursor: pointer;
+  /* Permitimos desplazamiento y zoom con dos dedos en la zona del botón. */
+  touch-action: manipulation;
+}
+/* Al pulsar, el botón ocupa el lugar de su sombra y parece hundirse. */
+button:active { transform: translate(2px, 3px); box-shadow: none }
+button:disabled { opacity: .55; cursor: default }
+/* currentColor toma el color de la tinta. Los extremos del trazo se redondean. */
+svg { display: block; width: 24px; stroke: currentColor; stroke-width: 2.3; fill: none; stroke-linecap: round; stroke-linejoin: round }
+
+/* El lienzo se adapta al espacio que dejan los controles. */
+/* flex: 1 asigna a la escena el espacio sobrante entre la cabecera y las barras. */
+section { flex: 1; display: flex; flex-direction: column; justify-content: center }
+#frase {
+  margin: 10px auto 0;
+  padding: 12px 19px;
+  /* La posición relativa sirve de referencia a la punta del bocadillo. */
+  position: relative;
+  text-align: center;
+  font: bold 19px Georgia, serif;
+  transform: rotate(-1deg);
+}
+/* Creamos la punta sin añadir otro elemento al HTML. Es un cuadrado girado. */
+#frase::after {
+  content: '';
+  position: absolute;
+  /* Un valor negativo deja asomar la parte inferior por debajo del bocadillo. */
+  bottom: -10px;
+  left: 47%;
+  width: 15px;
+  height: 15px;
+  background: inherit;
+  border: solid;
+  /* Solo los bordes derecho e inferior quedan visibles al girar el cuadrado. */
+  border-width: 0 2px 2px 0;
+  transform: skew(-18deg) rotate(45deg);
+}
+/* Sobrescribimos las medidas visuales que p5 escribe en el elemento. */
+/* La altura automática conserva la proporción 360 × 280 del dibujo. */
+canvas { display: block; width: 100% !important; height: auto !important; cursor: pointer }
+#aviso { margin: 0; color: #952f20; font-size: 14px }
+/* Un aviso vacío no debe ocupar sitio ni añadir otro espacio a la columna. */
+#aviso:empty { display: none }
+
+/* Cada indicador tiene también un porcentaje para no depender del color. */
+#barras { display: grid; gap: 13px }
+/* Las tres columnas reservan sitio al nombre y al porcentaje. La barra */
+/* se queda con el espacio restante (1fr). Las medidas em siguen a la letra. */
+#barras label { display: grid; grid-template-columns: 4.7em 1fr 3em; font-size: clamp(14px, 4vw, 17px) }
+output { text-align: right }
+progress {
+  /* Quitamos el aspecto nativo para personalizar el borde y el relleno. */
+  appearance: none;
+  width: 100%;
+  /* Dejamos que la barra sea más estrecha que el tamaño por defecto del navegador. */
+  min-width: 0;
+  height: 17px;
+  border: 2px solid;
+  border-radius: 6px;
+  /* Recortamos el relleno en las esquinas redondeadas. */
+  overflow: hidden;
+  background: #fffcf0;
+}
+/* Android WebView usa los selectores webkit. Firefox usa el selector moz. */
+progress::-webkit-progress-bar { background: transparent }
+progress::-webkit-progress-value { background: var(--color) }
+progress::-moz-progress-bar { background: var(--color) }
+/* Cada fila define el color que hereda su barra. El orden coincide con index.html. */
+label:first-child { --color: #e87959 }
+label:nth-child(2) { --color: #f7bd4c }
+label:last-child { --color: #91ad71 }
+
+/* Botones grandes para poder jugar con el pulgar. */
+/* La línea discontinua separa los controles de los niveles de la mascota. */
+footer { padding-top: 20px; border-top: 2px dashed #988f78 }
+/* Los tres botones comparten el ancho disponible a partes iguales. */
+footer button { flex: 1; padding: 10px 0; font-size: clamp(14px, 4vw, 17px) }
+footer svg { margin: 0 auto 5px; width: 32px }
+/* Cada acción conserva su color para reconocerla rápidamente. */
+#comer { background: #ffcd67 }
+#mimo { background: #ffa58a }
+#dormir { background: #b7ce98 }
+/* El diálogo ocupa como máximo 340 px y deja margen en pantallas pequeñas. */
+dialog { width: min(90%, 340px); padding: 24px }
+/* La última pareja hexadecimal controla la transparencia detrás del diálogo. */
+dialog::backdrop { background: #30271377 }
+dialog label { padding-block: 9px }
+/* Aumentamos el tamaño de las casillas. También se puede tocar su etiqueta. */
+input { width: 22px; height: 22px; accent-color: #50643d }
+dialog p { font-weight: normal; line-height: 1.4 }
+/* En ventanas bajas reducimos el ancho del dibujo y el espacio del pie. */
+/* 42vh equivale al 42 % de la altura de la ventana. */
+@media (max-height: 710px) {
+  #escena { width: min(100%, 42vh); margin: auto }
+  footer { padding-top: 10px }
+}
